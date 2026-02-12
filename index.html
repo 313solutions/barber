@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Blade - Barber Shop Premium</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; }
+        html { scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); }
+        
+        input, select, textarea { outline: none; transition: all 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1); }
+    </style>
+</head>
+<body class="bg-zinc-50 text-gray-800 antialiased">
+
+    <nav class="fixed w-full z-40 top-0 left-0 glass shadow-sm border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 hover:opacity-80 transition">
+                <div class="w-10 h-10 bg-zinc-900 rounded-full flex items-center justify-center text-amber-500 text-lg border border-zinc-700">
+                    <i class="fa-solid fa-scissors transform -rotate-45"></i>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="text-2xl font-display font-bold text-gray-900 tracking-tight">Urban Blade</h1>
+                    <span class="text-[10px] text-amber-600 font-bold uppercase tracking-widest ml-0.5">Gentlemen's Grooming</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-600">
+                <a href="#acasa" class="hover:text-amber-600 transition">Acasă</a>
+                <a href="#servicii" class="hover:text-amber-600 transition">Servicii & Tarife</a>
+                <a href="#despre" class="hover:text-amber-600 transition">Despre Noi</a>
+                <a href="#contact" class="hover:text-amber-600 transition">Contact</a>
+                <button onclick="toggleBookingModal()" class="bg-zinc-900 text-white px-6 py-2.5 rounded-full hover:bg-zinc-800 transition shadow-lg hover:shadow-zinc-500/30 transform hover:-translate-y-0.5 flex items-center gap-2 font-semibold border border-zinc-700">
+                    <i class="fa-regular fa-calendar-check text-amber-500"></i> <span>Programare</span>
+                </button>
+            </div>
+            <button onclick="toggleMenu()" class="md:hidden text-2xl text-gray-700 p-2"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden absolute top-20 left-0 w-full bg-white border-t border-gray-100 shadow-xl flex flex-col p-6 gap-4 z-30">
+            <a href="#acasa" onclick="toggleMenu()" class="text-lg font-medium py-2 border-b border-gray-50">Acasă</a>
+            <a href="#servicii" onclick="toggleMenu()" class="text-lg font-medium py-2 border-b border-gray-50">Servicii</a>
+            <a href="#contact" onclick="toggleMenu()" class="text-lg font-medium py-2">Contact</a>
+            <button onclick="toggleBookingModal(); toggleMenu()" class="bg-zinc-900 text-white w-full py-4 rounded-xl font-bold mt-2 shadow-lg">Programare</button>
+        </div>
+    </nav>
+
+    <header id="acasa" class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1920&auto=format&fit=crop" 
+                 class="w-full h-full object-cover object-center grayscale brightness-50 contrast-125"
+                 alt="Barber Shop Interior">
+            <div class="absolute inset-0 bg-gradient-to-r from-zinc-900/90 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full h-full flex flex-col justify-center">
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                
+                <div class="relative overflow-hidden rounded-[2rem] p-8 md:p-12 shadow-2xl border border-white/10 group transform transition duration-500 hover:scale-[1.01] h-full flex flex-col justify-center bg-zinc-900/40 backdrop-blur-sm">
+                    <div class="absolute inset-0 z-0 bg-white/5 backdrop-blur-md"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 bg-amber-500/10 px-3 py-1 rounded-full mb-6 border border-amber-500/20">
+                            <i class="fa-solid fa-crown text-amber-500 text-xs"></i>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wide">Premium Grooming</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-display font-bold text-white mb-6 leading-tight">
+                            Stilul tău,<br> <span class="text-amber-500">atitudinea ta</span>.
+                        </h1>
+                        <p class="text-lg text-gray-300 mb-8 font-medium leading-relaxed">
+                            Experiența clasică de bărbierit, redefinită. Tuns modern, îngrijire barbă și relaxare într-un cadru exclusivist, dedicat bărbaților.
+                        </p>
+                        <a href="#servicii" class="inline-flex items-center gap-2 bg-amber-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-amber-700 transition shadow-lg hover:shadow-amber-500/20 w-fit">
+                            <i class="fa-solid fa-scissors"></i> Vezi Servicii
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative overflow-hidden rounded-[2rem] p-8 md:p-12 shadow-2xl border border-amber-500/20 group mt-4 md:mt-0 transform transition duration-500 hover:scale-[1.01] h-full flex flex-col justify-center bg-zinc-900">
+                    <div class="absolute inset-0 z-0 bg-gradient-to-br from-black to-zinc-900"></div>
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500 rounded-full mix-blend-overlay filter blur-xl opacity-10"></div>
+                    <div class="relative z-10 text-white">
+                        <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-2xl mb-6 backdrop-blur-sm border border-white/10">
+                            <i class="fa-solid fa-gift text-amber-400"></i>
+                        </div>
+                        <h2 class="text-3xl font-display font-bold mb-4">Ofertă "First Cut"</h2>
+                        <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                            Ești la prima vizită în barbershop-ul nostru? Ai un preț special la pachetul complet Tuns + Barbă.
+                        </p>
+                        <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-white/5 w-fit">
+                            <span class="text-4xl font-bold text-amber-500">-20%</span>
+                            <div class="h-8 w-px bg-white/10"></div>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase font-bold">Cod Promo</p>
+                                <p class="font-mono font-bold tracking-wider text-white">BARBER20</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-6 opacity-70">
+                            *Valabil pentru servicii cumulate Tuns & Barbă.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="servicii" class="py-24 relative overflow-hidden bg-zinc-900">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1503951914875-befbb7470d03?q=80&w=1920&auto=format&fit=crop" 
+                 class="w-full h-full object-cover object-center opacity-20" 
+                 alt="Barber Tools">
+            <div class="absolute inset-0 bg-zinc-950/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <span class="text-amber-500 font-bold tracking-wider uppercase text-sm">Rafinament Masculin</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white mt-2 mb-4">Meniul Nostru</h2>
+                <p class="text-gray-400">Selectează o categorie pentru a vedea lista detaliată de prețuri.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group bg-zinc-800 rounded-2xl p-8 border border-zinc-700 hover:border-amber-500 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-900/10 cursor-pointer shadow-lg transform hover:-translate-y-1" onclick="openMenuModal('hair')">
+                    <div class="w-14 h-14 bg-zinc-900 rounded-xl flex items-center justify-center text-2xl text-amber-500 mb-6 group-hover:bg-amber-600 group-hover:text-zinc-900 transition shadow-sm border border-zinc-700 group-hover:border-amber-600">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Tuns & Styling</h3>
+                    <p class="text-gray-400 text-sm mb-6">Skin fade, tuns clasic din foarfecă sau schimbare de look.</p>
+                    <div class="text-amber-500 font-bold text-sm uppercase group-hover:translate-x-2 transition-transform inline-flex items-center">Vezi Tarife <i class="fa-solid fa-arrow-right ml-2"></i></div>
+                </div>
+
+                <div class="group bg-zinc-800 rounded-2xl p-8 border border-zinc-700 hover:border-amber-500 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-900/10 cursor-pointer shadow-lg transform hover:-translate-y-1" onclick="openMenuModal('beard')">
+                    <div class="w-14 h-14 bg-zinc-900 rounded-xl flex items-center justify-center text-2xl text-amber-500 mb-6 group-hover:bg-amber-600 group-hover:text-zinc-900 transition shadow-sm border border-zinc-700 group-hover:border-amber-600">
+                        <i class="fa-solid fa-face-smile-beam"></i> </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Îngrijire Barbă</h3>
+                    <p class="text-gray-400 text-sm mb-6">Contur cu briciul, aranjat barbă, prosop cald și uleiuri.</p>
+                    <div class="text-amber-500 font-bold text-sm uppercase group-hover:translate-x-2 transition-transform inline-flex items-center">Vezi Tarife <i class="fa-solid fa-arrow-right ml-2"></i></div>
+                </div>
+
+                <div class="group bg-zinc-800 rounded-2xl p-8 border border-zinc-700 hover:border-amber-500 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-900/10 cursor-pointer shadow-lg transform hover:-translate-y-1" onclick="openMenuModal('combo')">
+                    <div class="w-14 h-14 bg-zinc-900 rounded-xl flex items-center justify-center text-2xl text-amber-500 mb-6 group-hover:bg-amber-600 group-hover:text-zinc-900 transition shadow-sm border border-zinc-700 group-hover:border-amber-600">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Pachete Combo</h3>
+                    <p class="text-gray-400 text-sm mb-6">Servicii complete Tuns + Barbă + Spălat + Styling.</p>
+                    <div class="text-amber-500 font-bold text-sm uppercase group-hover:translate-x-2 transition-transform inline-flex items-center">Vezi Tarife <i class="fa-solid fa-arrow-right ml-2"></i></div>
+                </div>
+
+                <div class="group bg-zinc-800 rounded-2xl p-8 border border-zinc-700 hover:border-amber-500 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-900/10 cursor-pointer shadow-lg transform hover:-translate-y-1" onclick="openMenuModal('grooming')">
+                    <div class="w-14 h-14 bg-zinc-900 rounded-xl flex items-center justify-center text-2xl text-amber-500 mb-6 group-hover:bg-amber-600 group-hover:text-zinc-900 transition shadow-sm border border-zinc-700 group-hover:border-amber-600">
+                        <i class="fa-solid fa-mask-face"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Grooming & Spa</h3>
+                    <p class="text-gray-400 text-sm mb-6">Black Mask, epilat pomeți/urechi și masaj capilar.</p>
+                    <div class="text-amber-500 font-bold text-sm uppercase group-hover:translate-x-2 transition-transform inline-flex items-center">Vezi Tarife <i class="fa-solid fa-arrow-right ml-2"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="despre" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 relative">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=800&auto=format&fit=crop" class="rounded-3xl shadow-2xl w-full h-[500px] object-cover grayscale" alt="Barber profesionist tuns">
+                <div class="absolute -bottom-6 -right-6 bg-zinc-900 p-6 rounded-xl shadow-xl hidden md:block border border-amber-500/30">
+                    <p class="text-3xl font-bold text-amber-500">100%</p>
+                    <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Produse Premium</p>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">Povestea Noastră</span>
+                <h2 class="text-4xl font-display font-bold text-gray-900 mt-2 mb-6">Tradiție și stil modern</h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    La Urban Blade, bărbieritul nu este o necesitate, ci un ritual. Am creat un spațiu unde bărbații se pot relaxa, pot socializa și pot beneficia de servicii de grooming la cel mai înalt standard.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-circle text-amber-600 text-xl"></i>
+                        <span class="text-gray-700 font-medium">Bărbieri cu experiență internațională</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-circle text-amber-600 text-xl"></i>
+                        <span class="text-gray-700 font-medium">Produse de top: Reuzel, Uppercut, Proraso</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-circle text-amber-600 text-xl"></i>
+                        <span class="text-gray-700 font-medium">Băuturi din partea casei & atmosferă relaxată</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-black text-gray-400 pt-20 pb-10 border-t-4 border-amber-600">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 border-b border-gray-800 pb-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <h2 class="text-2xl font-bold text-white font-display mb-6">Urban Blade</h2>
+                    <p class="text-sm mb-8 leading-relaxed">Destinația ta pentru o tunsoare impecabilă și un moment de respiro.</p>
+                    <div class="flex gap-3">
+                        <a href="https://www.facebook.com" target="_blank" class="w-10 h-10 bg-zinc-800 hover:bg-[#1877F2] text-white rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com" target="_blank" class="w-10 h-10 bg-zinc-800 hover:bg-[#E4405F] text-white rounded-lg flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com" target="_blank" class="w-10 h-10 bg-zinc-800 hover:bg-white hover:text-black text-white rounded-lg flex items-center justify-center transition border border-zinc-700"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="md:col-span-1">
+                    <h3 class="text-white font-bold text-lg mb-6">Locație</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 items-start"><i class="fa-solid fa-location-dot text-amber-500 mt-1"></i> <span class="text-sm">Strada Exemplului Nr. 24, București</span></li>
+                        <li class="flex gap-3 items-center"><i class="fa-solid fa-phone text-amber-500"></i> <a href="tel:0723040207" class="text-sm hover:text-white transition">0723 040 207</a></li>
+                        <li class="flex gap-3 items-center"><i class="fa-solid fa-envelope text-amber-500"></i> <span class="text-sm">office@urbanblade.ro</span></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2">
+                    <h3 class="text-white font-bold text-lg mb-6">Program Barbershop</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-zinc-900 rounded-lg p-4 text-center border border-zinc-800"><span class="block text-gray-500 text-xs uppercase mb-1">Marți - Vineri</span><span class="block text-white font-bold text-lg">10:00 - 20:00</span></div>
+                        <div class="bg-zinc-900 rounded-lg p-4 text-center border border-zinc-800"><span class="block text-gray-500 text-xs uppercase mb-1">Sâmbătă</span><span class="block text-white font-bold text-lg">09:00 - 16:00</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-gray-600"><p>&copy; 2026 Urban Blade Barber Shop.</p></div>
+        </div>
+    </footer>
+
+    <div id="bookingModal" class="hidden fixed inset-0 z-[60]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" onclick="toggleBookingModal()"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-4xl flex flex-col md:flex-row border border-zinc-800">
+                    <button onclick="toggleBookingModal()" class="absolute top-4 right-4 z-50 bg-gray-100 hover:bg-gray-200 text-gray-600 p-2 rounded-full transition duration-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+
+                    <div class="bg-zinc-900 text-white w-full md:w-[300px] flex-shrink-0 p-8 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-display font-bold mb-2 text-amber-500">Programare</h3>
+                            <p class="text-gray-400 text-sm mb-6">Alege serviciul dorit și te contactăm pentru a confirma ora și data.</p>
+                            <div class="space-y-4">
+                                <a href="tel:0723040207" class="flex items-center gap-4 bg-white/5 hover:bg-white/10 p-4 rounded-xl transition border border-white/10 group">
+                                    <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-phone"></i></div>
+                                    <div><p class="text-xs text-gray-400 uppercase font-bold">Sună-ne</p><p class="font-bold text-white">0723 040 207</p></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 bg-white p-8">
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold text-gray-900 font-display">Solicită o programare</h3>
+                            <p class="text-sm text-gray-500">Mesajul va fi trimis direct pe WhatsApp.</p>
+                        </div>
+                        <form id="whatsappForm" onsubmit="sendToWhatsapp(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Nume</label><input type="text" id="name" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500" placeholder="ex: Andrei Popescu"></div>
+                                <div><label class="block text-sm font-medium text-gray-700 mb-1">Telefon</label><input type="tel" id="phone" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500" placeholder="ex: 0722 123 456"></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Serviciu Principal</label>
+                                    <select id="serviceType" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">
+                                        <option value="Tuns Clasic/Fade">Tuns Clasic/Fade</option>
+                                        <option value="Aranjat Barbă">Aranjat Barbă</option>
+                                        <option value="Pachet Tuns + Barbă">Pachet Tuns + Barbă</option>
+                                        <option value="Tuns Copii">Tuns Copii</option>
+                                        <option value="Grooming & Masaj">Grooming & Masaj</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Data Preferată</label>
+                                    <input type="text" id="prefDate" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500" placeholder="ex: Săptămâna viitoare">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 border border-zinc-700"><i class="fa-brands fa-whatsapp text-2xl text-green-500"></i> Trimite pe WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="menuModal" class="hidden fixed inset-0 z-[70]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="closeMenuModal()"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-zinc-900 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-zinc-700">
+                    <button onclick="closeMenuModal()" class="absolute top-4 right-4 z-50 bg-zinc-800 hover:bg-red-900/50 hover:text-red-500 text-gray-400 p-2 rounded-full transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    <div class="p-8">
+                        <div class="text-center mb-6">
+                            <span class="inline-block p-3 rounded-full bg-zinc-800 text-amber-500 text-2xl mb-3 border border-zinc-700"><i id="menuIcon" class="fa-solid fa-scissors"></i></span>
+                            <h3 id="menuTitle" class="text-2xl font-display font-bold text-white">Tarife</h3>
+                            <p class="text-gray-400 text-sm">Prețuri standard, includ spălat și styling.</p>
+                        </div>
+                        <div id="menuItems" class="space-y-4 mb-8"></div>
+                        <button onclick="closeMenuModal(); toggleBookingModal()" class="w-full bg-amber-600 text-white py-3 rounded-xl font-bold hover:bg-amber-700 transition shadow-lg">Solicită Programare</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+        function toggleBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.toggle('hidden');
+            document.body.style.overflow = modal.classList.contains('hidden') ? 'auto' : 'hidden';
+        }
+
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('serviceType').value;
+            const date = document.getElementById('prefDate').value;
+            
+            const salonPhone = "40723040207"; 
+            
+            const message = `Salut! Vreau o programare la barbershop.%0A%0A👤 Nume: *${name}*%0A📞 Telefon: ${phone}%0A✂️ Serviciu: ${service}%0A📅 Perioada: ${date}%0A%0AAștept confirmarea!`;
+            
+            window.open(`https://wa.me/${salonPhone}?text=${message}`, '_blank');
+        }
+
+        const services = {
+            'hair': {
+                title: "Tuns & Styling",
+                icon: "fa-scissors",
+                items: [
+                    { name: "Tuns Clasic / Modern", desc: "Spălat, tuns, styling, masaj capilar", price: "60 RON" },
+                    { name: "Skin Fade", desc: "Pierdere la zero, spălat, styling", price: "70 RON" },
+                    { name: "Tuns din Foarfecă", desc: "Pentru păr lung, styling inclus", price: "80 RON" },
+                    { name: "Tuns Copii (<12 ani)", desc: "Răbdare și stil pentru cei mici", price: "50 RON" }
+                ]
+            },
+            'beard': {
+                title: "Îngrijire Barbă",
+                icon: "fa-face-smile-beam",
+                items: [
+                    { name: "Aranjat Barbă", desc: "Contur mașină, tuns formă", price: "35 RON" },
+                    { name: "Barbă SPA", desc: "Prosop cald, uleiuri, masaj, contur brici", price: "50 RON" },
+                    { name: "Vopsit Barbă", desc: "Acoperire fire albe, aspect natural", price: "40 RON" }
+                ]
+            },
+            'combo': {
+                title: "Pachete Combo",
+                icon: "fa-user-tie",
+                items: [
+                    { name: "Pachet Clasic", desc: "Tuns + Aranjat Barbă", price: "85 RON" },
+                    { name: "Pachet Premium SPA", desc: "Tuns + Barbă SPA + Black Mask", price: "120 RON" },
+                    { name: "Tată și fiu", desc: "Tuns adult + Tuns copil", price: "100 RON" }
+                ]
+            },
+            'grooming': {
+                title: "Grooming & Spa",
+                icon: "fa-mask-face",
+                items: [
+                    { name: "Black Mask", desc: "Curățare puncte negre", price: "20 RON" },
+                    { name: "Epilat cu ceară", desc: "Pomeți, urechi, nas", price: "15 RON" },
+                    { name: "Vopsit Păr", desc: "Gama Men Reshade (fără amoniac)", price: "50 RON" }
+                ]
+            }
+        };
+
+        function openMenuModal(category) {
+            const data = services[category];
+            const modal = document.getElementById('menuModal');
+            const listContainer = document.getElementById('menuItems');
+            document.getElementById('menuTitle').innerText = data.title;
+            document.getElementById('menuIcon').className = `fa-solid ${data.icon}`;
+            listContainer.innerHTML = data.items.map(item => `
+                <div class="flex justify-between items-start border-b border-zinc-800 pb-3 last:border-0">
+                    <div class="text-left"><h4 class="font-bold text-gray-200">${item.name}</h4><p class="text-xs text-gray-500">${item.desc}</p></div>
+                    <span class="font-bold text-amber-500 whitespace-nowrap ml-4 text-sm">${item.price}</span>
+                </div>
+            `).join('');
+            modal.classList.remove('hidden');
+        }
+
+        function closeMenuModal() {
+            document.getElementById('menuModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
